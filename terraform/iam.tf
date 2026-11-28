@@ -86,6 +86,23 @@ resource "aws_iam_role_policy" "bedrock" {
   policy = data.aws_iam_policy_document.bedrock[0].json
 }
 
+# --- Cost sentry: allow the app to call the rate limiter Express state machine
+# synchronously. Scoped to that single state machine ARN. ---
+data "aws_iam_policy_document" "rate_limiter" {
+  statement {
+    sid       = "StartSyncRateLimiterExecution"
+    effect    = "Allow"
+    actions   = ["states:StartSyncExecution"]
+    resources = [module.bedrock_cost_sentry.rate_limiter_state_machine_arn]
+  }
+}
+
+resource "aws_iam_role_policy" "rate_limiter" {
+  name   = "rate-limiter"
+  role   = aws_iam_role.lambda.id
+  policy = data.aws_iam_policy_document.rate_limiter.json
+}
+
 # --- Log group: explicit, short retention to avoid unbounded log storage cost.
 # The name must match the Lambda's default log group so the function writes here. ---
 resource "aws_cloudwatch_log_group" "lambda" {

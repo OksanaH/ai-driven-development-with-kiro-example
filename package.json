@@ -11,19 +11,23 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "serve": "node dist/server.js",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "vitest --run"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+    "@aws-sdk/client-sfn": "^3.1169.0",
     "@aws-sdk/client-textract": "^3.700.0",
     "busboy": "^1.6.0"
   },
   "devDependencies": {
     "@types/busboy": "^1.5.4",
     "@types/node": "^20.14.0",
-    "typescript": "^5.5.0"
+    "fast-check": "^4.10.2",
+    "typescript": "^5.5.0",
+    "vitest": "^3.2.7"
   }
 }

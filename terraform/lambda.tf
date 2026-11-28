@@ -17,6 +17,8 @@ resource "aws_lambda_function" "web_app" {
       MAX_SUMMARIZER_INPUT_BYTES = tostring(var.max_summarizer_input_bytes)
       SUMMARIZER_TIMEOUT_MS      = tostring(var.summarizer_timeout_ms)
       BEDROCK_MODEL_ID           = var.bedrock_model_id
+
+      RATE_LIMITER_STATE_MACHINE_ARN = module.bedrock_cost_sentry.rate_limiter_state_machine_arn
     }
   }
 

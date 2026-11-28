@@ -18,9 +18,11 @@ import path from "node:path";
 import busboy from "busboy";
 import { TextractClient } from "@aws-sdk/client-textract";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
+import { SFNClient } from "@aws-sdk/client-sfn";
 
 import { resolveConfig, type Config } from "./config";
 import { runPipeline } from "./pipeline";
+import { SfnRateLimiterClient } from "./rateLimiterClient";
 import { BedrockSummarizer, type Summarizer } from "./summarizer";
 import type { Stage, UploadedFile } from "./types";
 
@@ -180,8 +182,14 @@ async function streamSummary(
     clearTimeout(timer);
     if (!timedOut) {
       const message = err instanceof Error ? err.message : String(err);
+      const code = (err as { code?: unknown } | null)?.code;
       res.write(
-        `data: ${JSON.stringify({ type: "error", error: message, stage: "summarization" })}\n\n`
+        `data: ${JSON.stringify({
+          type: "error",
+          error: message,
+          stage: "summarization",
+          ...(typeof code === "string" ? { code } : {}),
+        })}\n\n`
       );
     }
   } finally {
@@ -278,6 +286,13 @@ if (require.main === module) {
   const config = resolveConfig();
   const textract = new TextractClient({ region: config.awsRegion });
   const bedrock = new BedrockRuntimeClient({ region: config.awsRegion });
-  const summarizer = new BedrockSummarizer(bedrock, config.bedrockModelId);
+  // Budget check before each Bedrock call; skipped when no ARN is configured.
+  const rateLimiter = config.rateLimiterStateMachineArn
+    ? new SfnRateLimiterClient(
+        new SFNClient({ region: config.awsRegion }),
+        config.rateLimiterStateMachineArn
+      )
+    : undefined;
+  const summarizer = new BedrockSummarizer(bedrock, config.bedrockModelId, rateLimiter);
   startServer(config, textract, summarizer);
 }

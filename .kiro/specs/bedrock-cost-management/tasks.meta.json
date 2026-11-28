@@ -1,0 +1,274 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Edit `terraform/bedrock-cost-management/rate-limiter-state-machine.tf`": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844076646
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844085498
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845017163
+      }
+    ],
+    "1.2 Make the router variable optional": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844076905
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845024073
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845064933
+      }
+    ],
+    "1.3 Run `terraform validate` in `terraform/bedrock-cost-management/` and `terraform/`; fix any errors": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077018
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845111315
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845196646
+      }
+    ],
+    "2.1 Add `@aws-sdk/client-sfn` to dependencies and `vitest` and `fast-check` to devDependencies; add a `\"test\": \"vitest --run\"` script": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077162
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844085888
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845017948
+      }
+    ],
+    "3.1 In `src/config.ts`, add `rateLimiterStateMachineArn?: string` read from `RATE_LIMITER_STATE_MACHINE_ARN` (empty string means unset)": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077333
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844086702
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845019029
+      }
+    ],
+    "4.1 Create `src/rateLimiterClient.ts` with the `BudgetVerdict` type, the `RateLimiterClient` interface, and `parseVerdict` (never throws; strict `allowed === true`)": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077570
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844087636
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845019824
+      }
+    ],
+    "5.1 Add `SfnRateLimiterClient` to `src/rateLimiterClient.ts`": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077740
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845024194
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845065211
+      }
+    ],
+    "6.1 Update `BedrockSummarizer` in `src/summarizer.ts`": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077866
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845111808
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845195349
+      }
+    ],
+    "7.1 In `src/server.ts`, create `SfnRateLimiterClient` when `config.rateLimiterStateMachineArn` is set and pass it to `BedrockSummarizer`; include `code` in the SSE `error` event in `streamSummary` when the error has one": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844077982
+      }
+    ],
+    "7.2 Make the same two changes in `terraform/lambda/handler.ts`": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844078128
+      }
+    ],
+    "8.1 In `terraform/lambda.tf`, add `RATE_LIMITER_STATE_MACHINE_ARN = module.bedrock_cost_sentry.rate_limiter_state_machine_arn` to the environment": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844078240
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845025045
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845066014
+      }
+    ],
+    "8.2 In `terraform/iam.tf`, add a policy document and `aws_iam_role_policy` allowing `states:StartSyncExecution` on that ARN only": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844078363
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845113143
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845195551
+      }
+    ],
+    "8.3 Run `terraform validate` in `terraform/`": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844078485
+      }
+    ],
+    "9. Checkpoint": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794844078613
+      }
+    ],
+    "2. Add dependencies and test tooling": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845018164
+      }
+    ],
+    "3. Add the config value": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845019192
+      }
+    ],
+    "4. Implement the verdict parser": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845020084
+      }
+    ],
+    "5. Implement the Step Functions client": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845065331
+      }
+    ],
+    "3.2 Write a unit test in `src/config.test.ts` for set, unset, and empty": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845078608
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845106831
+      }
+    ],
+    "4.2 Write unit tests for `parseVerdict` in `src/rateLimiterClient.test.ts` (allowed, exceeded, invalid JSON, wrong shape, undefined)": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845078865
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845107375
+      }
+    ],
+    "4.3 Write a property test": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845113725
+      },
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845195801
+      }
+    ],
+    "6. Integrate the check into the summarizer": [
+      {
+        "executionId": "f9dac89b-5844-433b-8eb1-463937f4eae7",
+        "chatSessionId": "sess_3216fc21-5538-478c-8c7b-212d6a6d95d6",
+        "timestamp": 1794845195686
+      }
+    ]
+  }
+}

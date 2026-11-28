@@ -7,7 +7,7 @@
                 <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=28;fontStyle=1;fontFamily=Helvetica;fontColor=#232F3E;" value="Text Summary Extractor" vertex="1">
                     <mxGeometry height="36" width="820" x="400" y="16" as="geometry"/>
                 </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=Helvetica;fontColor=#555555;" value="Serverless document summarization — Lambda Function URL, Amazon Textract, Amazon Bedrock (Claude Haiku)" vertex="1">
+                <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontFamily=Helvetica;fontColor=#555555;" value="Serverless document summarization — Lambda Function URL, Amazon Textract, Amazon Bedrock (Claude Haiku), Step Functions monthly token budget check" vertex="1">
                     <mxGeometry height="24" width="1020" x="300" y="54" as="geometry"/>
                 </mxCell>
                 <mxCell id="user-box" parent="1" style="swimlane;startSize=28;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=4;" value="User" vertex="1">
@@ -35,7 +35,7 @@
                     <mxGeometry height="30" width="140" x="195" y="148" as="geometry"/>
                 </mxCell>
                 <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalLabelPosition=top;verticalAlign=bottom;fontSize=14;fontStyle=1;fontFamily=Helvetica;container=0;pointerEvents=0;" value="AWS Cloud" vertex="1">
-                    <mxGeometry height="750" width="1090" x="260" y="82" as="geometry"/>
+                    <mxGeometry height="1120" width="1170" x="260" y="82" as="geometry"/>
                 </mxCell>
                 <mxCell id="furl-box" parent="1" style="swimlane;startSize=28;fillColor=#f3f0ff;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Networking" vertex="1">
                     <mxGeometry height="200" width="180" x="300" y="140" as="geometry"/>
@@ -82,7 +82,7 @@
                 <mxCell id="stage3" parent="pipeline-card" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#232F3E;fontStyle=1;" value="Stage 3 — summarizer" vertex="1">
                     <mxGeometry height="16" width="264" x="8" y="142" as="geometry"/>
                 </mxCell>
-                <mxCell id="stage3d" parent="pipeline-card" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="Truncate to 100 KB, call Bedrock" vertex="1">
+                <mxCell id="stage3d" parent="pipeline-card" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="Budget check, truncate to 100 KB, call Bedrock" vertex="1">
                     <mxGeometry height="16" width="264" x="8" y="158" as="geometry"/>
                 </mxCell>
                 <mxCell id="textract-box" parent="1" style="swimlane;startSize=28;fillColor=#e6fff9;strokeColor=#01A88D;fontColor=#01A88D;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Machine Learning" vertex="1">
@@ -104,7 +104,7 @@
                     <mxGeometry height="48" width="190" x="5" y="148" as="geometry"/>
                 </mxCell>
                 <mxCell id="iam-box" parent="1" style="swimlane;startSize=28;fillColor=#ffeef0;strokeColor=#DD344C;fontColor=#DD344C;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Security" vertex="1">
-                    <mxGeometry height="260" width="210" x="1190" y="100" as="geometry"/>
+                    <mxGeometry height="280" width="210" x="1190" y="100" as="geometry"/>
                 </mxCell>
                 <mxCell id="iam-icon" parent="iam-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#DD344C;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;" value="IAM Role" vertex="1">
                     <mxGeometry height="100" width="100" x="55" y="30" as="geometry"/>
@@ -122,7 +122,10 @@
                     <mxGeometry height="18" width="195" x="8" y="212" as="geometry"/>
                 </mxCell>
                 <mxCell id="iam-p4" parent="iam-box" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9;fontFamily=Helvetica;fontColor=#888888;fontStyle=2;" value="Least-privilege inline policies" vertex="1">
-                    <mxGeometry height="18" width="195" x="8" y="232" as="geometry"/>
+                    <mxGeometry height="18" width="195" x="8" y="254" as="geometry"/>
+                </mxCell>
+                <mxCell id="iam-p5" parent="iam-box" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#232F3E;" value="✓ states:StartSyncExecution (rate limiter)" vertex="1">
+                    <mxGeometry height="18" width="200" x="8" y="232" as="geometry"/>
                 </mxCell>
                 <mxCell id="cw-box" parent="1" style="swimlane;startSize=28;fillColor=#fff8f0;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;dashed=1;dashPattern=8 4;" value="Management &amp; Governance" vertex="1">
                     <mxGeometry height="200" width="210" x="1190" y="420" as="geometry"/>
@@ -148,10 +151,10 @@
                 <mxCell id="b3" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="3" vertex="1">
                     <mxGeometry height="28" width="28" x="904" y="175" as="geometry"/>
                 </mxCell>
-                <mxCell id="b4" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="4" vertex="1">
+                <mxCell id="b4" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="5" vertex="1">
                     <mxGeometry height="28" width="28" x="904" y="455" as="geometry"/>
                 </mxCell>
-                <mxCell id="b5" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="5" vertex="1">
+                <mxCell id="b5" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="6" vertex="1">
                     <mxGeometry height="28" width="28" x="484" y="420" as="geometry"/>
                 </mxCell>
                 <mxCell id="e1" edge="1" parent="1" source="browser-icon" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#007CBD;strokeWidth=2;fontFamily=Helvetica;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="furl-icon" value="">
@@ -201,7 +204,7 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e4-lbl" connectable="0" parent="e4" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#01A88D;" value="4  InvokeModelWithResponseStream&#xa;Claude Haiku | 100 KB input" vertex="1">
+                <mxCell id="e4-lbl" connectable="0" parent="e4" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#01A88D;" value="5  InvokeModelWithResponseStream&#xa;Claude Haiku | 100 KB input" vertex="1">
                     <mxGeometry relative="1" x="-0.05" y="-1.4" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
@@ -216,7 +219,7 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e5-lbl" connectable="0" parent="e5" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#007CBD;" value="5  SSE stream: delta / done / error&#xa;text/event-stream (HTTPS)" vertex="1">
+                <mxCell id="e5-lbl" connectable="0" parent="e5" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#007CBD;" value="6  SSE stream: delta / done / error&#xa;text/event-stream (HTTPS)" vertex="1">
                     <mxGeometry relative="1" x="-0.05" y="1.4" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
@@ -260,8 +263,107 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
+                <mxCell id="sentry-group" parent="1" style="rounded=1;arcSize=2;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#E7157B;strokeWidth=1;fontColor=#E7157B;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontSize=14;fontFamily=Helvetica;container=0;pointerEvents=0;html=1;whiteSpace=wrap;" value="Bedrock Cost Sentry (terraform/bedrock-cost-sentry.tf)" vertex="1">
+                    <mxGeometry height="530" width="850" x="300" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="mw-box" parent="1" style="swimlane;startSize=28;fillColor=#fff3e6;strokeColor=#ED7100;fontColor=#ED7100;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Compute" vertex="1">
+                    <mxGeometry height="200" width="200" x="330" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="mw-icon" parent="mw-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#ED7100;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="month-window Lambda" vertex="1">
+                    <mxGeometry height="100" width="100" x="50" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="mw-sub" parent="mw-box" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="bedrock-cost-sentry-month-window&#xa;nodejs22.x | current UTC month range" vertex="1">
+                    <mxGeometry height="34" width="190" x="5" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="rl-box" parent="1" style="swimlane;startSize=28;fillColor=#fceef6;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Application Integration" vertex="1">
+                    <mxGeometry height="200" width="200" x="579" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="rl-icon" parent="rl-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#E7157B;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.step_functions;" value="Rate Limiter (Step Functions)" vertex="1">
+                    <mxGeometry height="100" width="100" x="50" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="rl-sub" parent="rl-box" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="bedrock-cost-sentry-rate-limiter&#xa;EXPRESS | JSONata | logs: ERROR" vertex="1">
+                    <mxGeometry height="34" width="190" x="5" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="cwm-box" parent="1" style="swimlane;startSize=28;fillColor=#fff8f0;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Management &amp; Governance" vertex="1">
+                    <mxGeometry height="200" width="200" x="920" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="cwm-icon" parent="cwm-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#E7157B;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" value="CloudWatch Metrics" vertex="1">
+                    <mxGeometry height="100" width="100" x="50" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="cwm-sub" parent="cwm-box" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="AWS/Bedrock namespace&#xa;InputTokenCount, OutputTokenCount" vertex="1">
+                    <mxGeometry height="34" width="190" x="5" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="ddb-box" parent="1" style="swimlane;startSize=28;fillColor=#f9ecfb;strokeColor=#C925D1;fontColor=#C925D1;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Database" vertex="1">
+                    <mxGeometry height="200" width="200" x="579" y="950" as="geometry"/>
+                </mxCell>
+                <mxCell id="ddb-icon" parent="ddb-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#C925D1;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" value="Amazon DynamoDB" vertex="1">
+                    <mxGeometry height="100" width="100" x="50" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="ddb-sub" parent="ddb-box" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="bedrock-cost-sentry-limits&#xa;monthly input/output limit per modelId&#xa;+ DEFAULT fallback" vertex="1">
+                    <mxGeometry height="44" width="190" x="5" y="148" as="geometry"/>
+                </mxCell>
+                <mxCell id="mr-box" parent="1" style="swimlane;startSize=28;fillColor=#fceef6;strokeColor=#E7157B;fontColor=#E7157B;fontStyle=1;fontSize=12;fontFamily=Helvetica;rounded=1;arcSize=4;dashed=1;dashPattern=8 4;" value="Application Integration" vertex="1">
+                    <mxGeometry height="200" width="200" x="920" y="950" as="geometry"/>
+                </mxCell>
+                <mxCell id="mr-icon" parent="mr-box" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=none;fillColor=#E7157B;labelBackgroundColor=none;align=center;html=1;fontSize=11;fontFamily=Helvetica;fontStyle=0;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.step_functions;" value="Model Router (Step Functions)" vertex="1">
+                    <mxGeometry height="100" width="100" x="50" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="mr-sub" parent="mr-box" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontFamily=Helvetica;fontColor=#555555;" value="bedrock-cost-sentry-model-router&#xa;EXPRESS | deployed, not called&#xa;by the app or rate limiter" vertex="1">
+                    <mxGeometry height="44" width="190" x="5" y="148" as="geometry"/>
+                </mxCell>
+                <mxCell id="b-budget" parent="1" style="shape=mxgraph.aws4.step_badge;fillColor=#007CBD;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=12;fontFamily=Helvetica;" value="4" vertex="1">
+                    <mxGeometry height="28" width="28" x="612" y="505" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-budget" edge="1" parent="1" source="lambda-box" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#E7157B;strokeWidth=2;fontFamily=Helvetica;fontSize=10;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="rl-icon" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-budget-lbl" connectable="0" parent="e-budget" style="resizable=0;html=1;align=right;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#E7157B;labelBackgroundColor=#ffffff;" value="4  StartSyncExecution&#xa;{ modelId }  (10 s timeout)" vertex="1">
+                    <mxGeometry relative="1" x="0.2" as="geometry">
+                        <mxPoint x="-72" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-verdict" edge="1" parent="1" source="rl-icon" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#E7157B;strokeWidth=1;dashed=1;fontFamily=Helvetica;fontSize=10;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.6;entryY=1;entryDx=0;entryDy=0;" target="lambda-box" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-verdict-lbl" connectable="0" parent="e-verdict" style="resizable=0;html=1;align=left;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#E7157B;labelBackgroundColor=#ffffff;" value="verdict: allowed / BUDGET_EXCEEDED&#xa;(app fails closed on any error)" vertex="1">
+                    <mxGeometry relative="1" x="-0.2" as="geometry">
+                        <mxPoint x="88" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-4a" edge="1" parent="1" source="rl-icon" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#ED7100;strokeWidth=2;fontFamily=Helvetica;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="mw-icon" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-4a-lbl" connectable="0" parent="e-4a" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#ED7100;labelBackgroundColor=#ffffff;" value="4a  invoke" vertex="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-4b" edge="1" parent="1" source="rl-icon" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#E7157B;strokeWidth=2;fontFamily=Helvetica;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cwm-icon" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-4b-lbl" connectable="0" parent="e-4b" style="resizable=0;html=1;align=center;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#E7157B;labelBackgroundColor=#ffffff;" value="4b  GetMetricData&#xa;month-to-date tokens" vertex="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-18" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-4c" edge="1" parent="1" source="rl-box" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#C925D1;strokeWidth=2;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ddb-icon" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-4c-lbl" connectable="0" parent="e-4c" style="resizable=0;html=1;align=left;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#C925D1;labelBackgroundColor=#ffffff;" value="4c  GetItem (modelId, then DEFAULT)" vertex="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-metrics" edge="1" parent="1" source="bedrock-box" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#E7157B;strokeWidth=1;dashed=1;fontFamily=Helvetica;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cwm-icon" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-metrics-lbl" connectable="0" parent="e-metrics" style="resizable=0;html=1;align=left;fontSize=10;fontFamily=Helvetica;strokeColor=none;fillColor=none;fontColor=#E7157B;labelBackgroundColor=#ffffff;" value="publishes token metrics&#xa;(few minutes delay)" vertex="1">
+                    <mxGeometry relative="1" x="0.3" as="geometry">
+                        <mxPoint x="8" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
                 <mxCell id="legend" parent="1" style="swimlane;startSize=28;fillColor=#f0faff;strokeColor=#007CBD;fontColor=#007CBD;fontStyle=1;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=4;" value="Data Flow" vertex="1">
-                    <mxGeometry height="190" width="600" x="300" y="640" as="geometry"/>
+                    <mxGeometry height="290" width="850" x="300" y="1230" as="geometry"/>
                 </mxCell>
                 <mxCell id="l1" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="1  Browser uploads file to Lambda Function URL via HTTPS POST (multipart/form-data)" vertex="1">
                     <mxGeometry height="18" width="576" x="12" y="30" as="geometry"/>
@@ -272,14 +374,26 @@
                 <mxCell id="l3" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="3  For image/PDF files, ocrExtractor calls Amazon Textract DetectDocumentText" vertex="1">
                     <mxGeometry height="18" width="576" x="12" y="74" as="geometry"/>
                 </mxCell>
-                <mxCell id="l4" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="4  Summarizer truncates text to 100 KB then calls Bedrock Claude Haiku (streaming)" vertex="1">
-                    <mxGeometry height="18" width="576" x="12" y="96" as="geometry"/>
+                <mxCell id="l4" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="4  Before calling Bedrock, the summarizer runs the rate limiter Express state machine synchronously with { modelId }" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="96" as="geometry"/>
                 </mxCell>
-                <mxCell id="l5" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="5  Lambda streams SSE events (delta / done / error) back through Function URL to browser" vertex="1">
-                    <mxGeometry height="18" width="576" x="12" y="118" as="geometry"/>
+                <mxCell id="l4a" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="    4a  month-window Lambda returns the start and end of the current UTC month" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="118" as="geometry"/>
                 </mxCell>
-                <mxCell id="l-note" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#888888;fontStyle=2;" value="Dashed lines = auxiliary (logs, IAM trust, local dev path).  .txt files skip Textract and go directly to Stage 3." vertex="1">
-                    <mxGeometry height="28" width="576" x="12" y="152" as="geometry"/>
+                <mxCell id="l4b" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="    4b  CloudWatch GetMetricData sums the model's AWS/Bedrock InputTokenCount and OutputTokenCount for the month" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="l4c" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="    4c  DynamoDB returns the model's limit (or DEFAULT); usage at or over either limit returns BUDGET_EXCEEDED" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="l5" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="5  If allowed, the summarizer truncates text to 100 KB and calls Bedrock Claude Haiku (streaming)" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="184" as="geometry"/>
+                </mxCell>
+                <mxCell id="l6" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontFamily=Helvetica;fontColor=#232F3E;" value="6  Lambda streams SSE events (delta / done / error with code) back through the Function URL to the browser" vertex="1">
+                    <mxGeometry height="18" width="826" x="12" y="206" as="geometry"/>
+                </mxCell>
+                <mxCell id="l-note" parent="legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontFamily=Helvetica;fontColor=#888888;fontStyle=2;" value="Dashed lines = auxiliary (logs, IAM trust, metrics, verdict, local dev path).  .txt files skip Textract and go directly to Stage 3.&#xa;The rate limiter is skipped when RATE_LIMITER_STATE_MACHINE_ARN is unset (local runs). The model router is deployed but not on the request path." vertex="1">
+                    <mxGeometry height="40" width="826" x="12" y="236" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>

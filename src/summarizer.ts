@@ -16,6 +16,27 @@ import {
   InvokeModelWithResponseStreamCommand,
 } from "@aws-sdk/client-bedrock-runtime";
 
+import type { BudgetVerdict, RateLimiterClient } from "./rateLimiterClient";
+
+/** Thrown when the monthly token budget is used up. Message never contains document text. */
+export class BudgetExceededError extends Error {
+  readonly code = "BUDGET_EXCEEDED";
+  constructor(readonly verdict: Extract<BudgetVerdict, { allowed: false }>) {
+    const dims = verdict.exceeded && verdict.exceeded.length > 0 ? verdict.exceeded.join(", ") : "";
+    super(dims ? `Monthly token budget exceeded (${dims}).` : "Monthly token budget exceeded.");
+    this.name = "BudgetExceededError";
+  }
+}
+
+/** Thrown when the budget check itself failed (fail closed). */
+export class BudgetCheckError extends Error {
+  readonly code = "BUDGET_CHECK_FAILED";
+  constructor() {
+    super("Budget check failed.");
+    this.name = "BudgetCheckError";
+  }
+}
+
 /**
  * The Summarizer contract. A single method turns text into a summary stream.
  *
@@ -79,10 +100,22 @@ interface AnthropicStreamEvent {
 export class BedrockSummarizer implements Summarizer {
   constructor(
     private readonly client: BedrockRuntimeClient,
-    private readonly modelId: string
+    private readonly modelId: string,
+    private readonly rateLimiter?: RateLimiterClient
   ) {}
 
   async *summarize(text: string): AsyncIterable<string> {
+    // Budget check runs before any Bedrock call and before anything is yielded.
+    if (this.rateLimiter) {
+      const verdict = await this.rateLimiter.check(this.modelId);
+      if (!verdict.allowed) {
+        if (verdict.reason === "BUDGET_EXCEEDED") {
+          throw new BudgetExceededError(verdict);
+        }
+        throw new BudgetCheckError();
+      }
+    }
+
     const body = JSON.stringify({
       anthropic_version: ANTHROPIC_VERSION,
       max_tokens: MAX_OUTPUT_TOKENS,

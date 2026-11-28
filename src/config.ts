@@ -19,6 +19,11 @@ export interface Config {
   awsRegion: string;
   /** HTTP port the local Web_Server listens on. Default 3000. */
   httpPort: number;
+  /**
+   * ARN of the Rate Limiter Step Functions state machine. Undefined when
+   * unset or empty, in which case the rate limit check is skipped.
+   */
+  rateLimiterStateMachineArn?: string;
 }
 
 /** Default Max_Input_Size: 10 MB. */
@@ -69,5 +74,6 @@ export function resolveConfig(env: NodeJS.ProcessEnv = process.env): Config {
     bedrockModelId: env.BEDROCK_MODEL_ID || DEFAULT_BEDROCK_MODEL_ID,
     awsRegion: env.AWS_REGION || DEFAULT_AWS_REGION,
     httpPort: Number(env.HTTP_PORT || env.PORT) || DEFAULT_HTTP_PORT,
+    rateLimiterStateMachineArn: env.RATE_LIMITER_STATE_MACHINE_ARN || undefined,
   };
 }
