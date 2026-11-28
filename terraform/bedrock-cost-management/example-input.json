@@ -1,0 +1,18 @@
+{
+  "modelId": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "prompt": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a summarization assistant. Produce a concise, accurate summary of the user's text. Capture the main points and key details, use plain prose, and do not add information that is not present in the text."
+      },
+      {
+        "role": "user",
+        "content": "Summarize the following text:\n\nThe background to the battle was the death of the childless King Edward the Confessor in January 1066, which set up a succession struggle among several claimants to his throne. Harold was crowned king shortly after Edward's death but faced invasions by William, his own brother Tostig, and the Norwegian king Harald Hardrada. Hardrada and Tostig defeated a hastily gathered army of Englishmen at the Battle of Fulford on 20 September 1066. They were in turn defeated by Harold at the Battle of Stamford Bridge on 25 September. While Harold and his forces were recovering, William landed his invasion forces in the south of England at Pevensey on 28 September. Harold was forced to march south swiftly, gathering forces as he went."
+      }
+    ],
+    "parameters": {
+      "max_tokens": 1024
+    }
+  }
+}
