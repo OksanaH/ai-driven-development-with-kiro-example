@@ -30,6 +30,10 @@ Browser ──POST /api/summarize──> Server ──> Pipeline
 
 On success the server streams the summary progressively to the browser via Server-Sent Events (SSE), so text appears as the model generates it rather than waiting for the full response. On failure it returns `{ "error": "...", "stage": "..." }`.
 
+## Architecture
+
+![Diagram](docs/text-summary-extractor-architecture-Text%20Summary%20Extractor.drawio.svg)
+
 ## Project structure
 
 ```
