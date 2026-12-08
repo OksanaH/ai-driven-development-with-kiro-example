@@ -30,6 +30,33 @@ Browser ──POST /api/summarize──> Server ──> Pipeline
 
 On success the server streams the summary progressively to the browser via Server-Sent Events (SSE), so text appears as the model generates it rather than waiting for the full response. On failure it returns `{ "error": "...", "stage": "..." }`.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Browser<br/>index.html + SSE reader] -->|POST /api/summarize| L
+
+    subgraph AWS
+        L[Lambda Function URL<br/>Node.js 20, response streaming]
+        L -->|JPEG only| T[Amazon Textract<br/>OCR]
+        L -->|1. budget check<br/>StartSyncExecution| RL
+
+        subgraph Cost Sentry
+            RL[Step Functions Express<br/>rate limiter]
+            RL --> MW[month-window Lambda]
+            RL -->|month-to-date tokens| CW[(CloudWatch<br/>AWS/Bedrock metrics)]
+            RL -->|monthly limit| DDB[(DynamoDB<br/>limits table)]
+        end
+
+        L -->|2. only if allowed<br/>InvokeModelWithResponseStream| BR[Amazon Bedrock<br/>Claude Haiku]
+        BR -.->|publishes token metrics| CW
+    end
+
+    L -->|SSE: delta / done / error| U
+```
+
+![Diagram](docs/text-summary-extractor-architecture-Text%20Summary%20Extractor.drawio.svg)
+
 ## Project structure
 
 ```
